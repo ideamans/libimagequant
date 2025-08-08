@@ -198,10 +198,8 @@ pub(crate) fn remap_to_palette_floyd(input_image: &mut Image, mut output_pixels:
             let mut temp_row = temp_buf(width)?;
             let mut input_image_iter = input_image_px.rows_iter_prepared()?;
             let mut background = background.map(|bg| bg.rows_iter_prepared()).transpose()?;
-            let mut diffusion = Vec::new();
             let errwidth = width + 2; // +2 saves from checking out of bounds access
-            diffusion.try_reserve_exact(errwidth * 2)?;
-            diffusion.resize(errwidth * 2, f_pixel::default());
+            let mut diffusion = vec![f_pixel::default(); errwidth * 2];
 
             // restart of dithering creates a seam. this does redundant work to init diffusion state,
             // so that later chunks don't start from scratch
